@@ -4,7 +4,21 @@ const cors = require('cors');
 const app = express();
 app.use(cors());
 app.use(express.json());
-
+app.get('/', (req, res) => {
+  res.send(`
+    <html>
+      <head>
+        <title>Fireland Crew AI 19</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+      </head>
+      <body style="background:#111;color:white;text-align:center;font-family:Arial;padding:40px">
+        <h1>🔥 FIRELAND CREW AI 19 🔥</h1>
+        <h2>Welcome to the Crew!</h2>
+        <p>Your AI assistant is online.</p>
+      </body>
+    </html>
+  `);
+});
 app.post('/chat', async (req, res) => {
   try {
     const messages = req.body.messages || [];
