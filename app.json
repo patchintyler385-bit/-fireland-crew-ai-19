@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "Fireland Crew AI 19",
+    "slug": "fireland-crew-ai-19",
+    "scheme": "firelandcrew",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#09070f"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.firelandcrew.ai19"
+    },
+    "android": {
+      "package": "com.firelandcrew.ai19",
+      "adaptiveIcon": {
+        "backgroundColor": "#09070f"
+      }
+    },
+    "plugins": [
+      "expo-status-bar"
+    ]
+  }
+}
