@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { SafeAreaView, View, Text, TextInput, Pressable, FlatList, ActivityIndicator, KeyboardAvoidingView, Platform } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 
-const API_URL = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3001/chat';
+const API_URL = https://fireland-crew-ai-19.onrender.com
 
 export default function App() {
   const [messages, setMessages] = useState([
