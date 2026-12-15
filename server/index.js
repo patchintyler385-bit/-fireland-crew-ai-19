@@ -28,6 +28,7 @@ h1 { text-align: center; color: #ff6b35; }
   border-radius: 12px;
 }
 .msg {
+          'Authorization': `Bearer ${process.env.OPENAI_API_KEY}`,
   padding: 12px;
   margin: 10px 0;
   border-radius: 10px;
@@ -136,8 +137,7 @@ app.post('/chat', async (req, res) => {
       'https://api.openai.com/v1/chat/completions',
       {
         method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${process.env.OPENAI_API_KEY}`,
+        headers: 
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
