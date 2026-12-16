@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { SafeAreaView, View, Text, TextInput, Pressable, FlatList, ActivityIndicator, KeyboardAvoidingView, Platform } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 
-const API_URL = https://fireland-crew-ai-19.onrender.com
+const API_URL = "https://fireland-crew-ai-19.onrender.com/chat";
 
 export default function App() {
   const [messages, setMessages] = useState([
