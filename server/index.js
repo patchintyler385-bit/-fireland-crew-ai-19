@@ -133,38 +133,41 @@ app.post("/chat", async (req, res) => {
 
     const messages = req.body.messages || [];
 
-    const response = await fetch(
-      "https://api.openai.com/v1/chat/completions",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${process.env.OPENAI_API_KEY}`
+    
+const response = await fetch(
+  "https://api.openai.com/v1/chat/completions",
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${process.env.OPENAI_API_KEY}`
+    },
+    body: JSON.stringify({
+      model: "gpt-4.1-mini",
+      messages: [
+        {
+          role: "system",
+          content: "You are Fireland Crew AI 19, a friendly and helpful crew assistant. Address the user as Boss."
         },
-        body: JSON.stringify({
-          model: "gpt-4.1-mini",
-          messages: [
-            {
-              role: "system",
-              content: "You are Fireland Crew AI 19, a friendly, funny male AI assistant. Call the user Boss."
-            },
-            ...messages
-          ]
-        })
-      }
-    );
+        ...messages
+      ]
+    })
+  }
+);
 
-    const data = await response.json();
+const data = await response.json();
 
-    if (!response.ok) {
-      return res.status(response.status).json({
-        error: data.error?.message || "OpenAI request failed"
-      });
-    }
+if (!response.ok) {
+  console.log("OpenAI error:", data);
+  return res.status(response.status).json({
+    error: data.error?.message || "OpenAI request failed"
+  });
+}
 
-    res.json({
-      reply: data.choices[0].message.content
-    });
+res.json({
+  reply: data.choices[0].message.content
+});
+
 
   } catch (error) {
     console.error(error);
