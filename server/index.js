@@ -123,7 +123,7 @@ app.get("/health", (req, res) => {
 });
 
 app.post("/chat", async (req, res) => {
-  try {
+  console.log("FIRELAND CHAT MESSAGE RECEIVED");
     if (!process.env.OPENAI_API_KEY) {
       return res.status(500).json({
         error: "OpenAI API key is missing"
